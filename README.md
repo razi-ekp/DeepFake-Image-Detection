@@ -5,12 +5,13 @@ A robust deepfake image detection system built with TensorFlow/Keras, combining:
 - Frequency-domain features (DCT-based)
 - Explicit forensic features
 
-The project includes a modular training pipeline, inference API, evaluation scripts, and comprehensive Exploratory Data Analysis (EDA).
+The project includes a modular training pipeline, inference API, evaluation scripts, comprehensive Exploratory Data Analysis (EDA), and **a beautiful web interface for easy image analysis**.
 
-## Features
+## ✨ Features
 
 - **Three-stream EfficientNet** architecture (RGB + DCT frequency + explicit forensic features)
 - **Attention-based stream fusion** for combining RGB, frequency, and explicit features
+- **🌐 Web Interface** with 3D graphics and real-time analysis
 - **Comprehensive EDA** with automated artifact detection
 - **Complete data pipeline** using tf.data API
 - **Mixed precision training** (FP16) for GPU acceleration
@@ -85,7 +86,38 @@ pip install -r requirements.txt
 pip install mtcnn
 ```
 
-## Quick Start
+## 🌐 Web Interface (NEW!)
+
+### Quick Start - One Click!
+
+The `web/` folder includes a **fully integrated web interface** with a beautiful 3D UI.
+
+**Windows Users:**
+```powershell
+cd web
+run.bat
+```
+
+**Any OS (PowerShell/Terminal):**
+```powershell
+cd web
+..\dfprojectenv\python.exe backend_integrated.py
+```
+
+Then open browser: `http://127.0.0.1:8000`
+
+**Features:**
+- 📤 Drag & drop image upload
+- 🎨 Beautiful 3D animated interface
+- ⚡ Real-time analysis
+- 📊 Confidence scores and probabilities
+- 🎯 Three-stream analysis details
+
+See [web/README.md](web/README.md) for complete documentation.
+
+---
+
+## Quick Start (Command Line)
 
 ### 1. Generate EDA Report
 
@@ -261,14 +293,20 @@ cd deepfake-detection-project-
 ..\dfprojectenv\python.exe train.py --config configs\config.yaml
 ```
 
-### Launch API Server
+### Launch Web Interface (NEW, Recommended!)
+```bash
+cd web
+.\run.bat
+```
+Then open browser: http://127.0.0.1:8000
+
+### Test Predictions (via Web UI)
+- Upload image in browser at http://127.0.0.1:8000
+- See instant results with confidence scores
+
+### Alternative: OLD API Server (Not recommended)
 ```bash
 cd deepfake-detection-project-
-..\dfprojectenv\python.exe serve.py --model_path ..\checkpoints\best_model.weights.h5 --config configs\config.yaml --host 127.0.0.1 --port 8000
-```
-
-### Test Predictions
-```bash
-curl.exe -F "file=@C:\path\to\your\image.jpg" http://127.0.0.1:8000/predict
+..\dfprojectenv\python.exe serve.py --model_path ./checkpoints/best_model.weights.h5 --config configs/config.yaml --host 127.0.0.1 --port 8000
 ```
 
