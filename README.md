@@ -247,9 +247,9 @@ If you use this code, please cite:
 ```bibtex
 @software{deepfake_detection_three_stream,
   title  = {Deepfake Image Detection Using Three-Stream EfficientNet},
-  author = {Labeeb K M},
+  author = {Mohammed Razi Ekp},
   year   = {2025},
-  url    = {https://github.com/labeebkm/deepfake-detection-project},
+  url    = {https://github.com/razi-ekp/DeepFake-Image-Detection},
   note   = {RGB, frequency-domain, and explicit forensic feature fusion}
 }
 ```
