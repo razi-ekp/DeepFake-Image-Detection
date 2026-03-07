@@ -44,11 +44,14 @@ def main():
         config=model_cfg,
         weights_path=args.model_path,
     )
+<<<<<<< HEAD
     model.compile(
         optimizer="adam",
         loss="sparse_categorical_crossentropy",
         metrics=["accuracy"],
     )
+=======
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
     
     # Evaluate
     print("Evaluating model...")

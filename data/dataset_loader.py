@@ -164,15 +164,23 @@ class DatasetLoader:
 
         ds = tf.data.Dataset.from_tensor_slices((file_paths_t, labels_t))
 
+<<<<<<< HEAD
+=======
+        ds = ds.map(self._load_and_preprocess_image, num_parallel_calls=tf.data.AUTOTUNE)
+
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
         if split == "train":
             buffer_size = min(len(file_paths), 10_000)
             if buffer_size > 1:
                 ds = ds.shuffle(buffer_size=buffer_size, reshuffle_each_iteration=True)
 
+<<<<<<< HEAD
         # Shuffle before expensive preprocessing so the shuffle buffer holds file paths
         # (fast) rather than fully decoded/resized images + extracted features (slow).
         ds = ds.map(self._load_and_preprocess_image, num_parallel_calls=tf.data.AUTOTUNE)
 
+=======
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
         ds = ds.batch(self.batch_size)
         ds = ds.prefetch(tf.data.AUTOTUNE)
         return ds
@@ -191,6 +199,7 @@ class DatasetLoader:
             image_bytes, channels=3, expand_animations=False
         )
 
+<<<<<<< HEAD
         # Keep model input in 0..255 float32 so EfficientNet's built-in preprocessing
         # (Rescaling + Normalization layers) receives the expected range.
         image_float = tf.cast(image_uint8, tf.float32)
@@ -201,11 +210,25 @@ class DatasetLoader:
         # Match inference: compute features from the resized uint8 image.
         image_uint8_resized = tf.cast(
             tf.clip_by_value(image_float, 0.0, 255.0),
+=======
+        # Model image input is float32 in [0, 1]
+        image_float = tf.image.convert_image_dtype(image_uint8, tf.float32)
+        image_float = tf.image.resize(image_float, self.image_size)
+
+        # Explicit features are extracted in Python/NumPy (OpenCV + SciPy).
+        # Match inference: compute features from the resized uint8 image.
+        image_uint8 = tf.cast(
+            tf.clip_by_value(image_float * 255.0, 0.0, 255.0),
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
             tf.uint8,
         )
         features = tf.numpy_function(
             func=self.feature_generator.extract,
+<<<<<<< HEAD
             inp=[image_uint8_resized],
+=======
+            inp=[image_uint8],
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
             Tout=tf.float32,
         )
         features.set_shape([self.feature_dim])

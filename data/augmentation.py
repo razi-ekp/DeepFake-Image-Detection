@@ -99,6 +99,7 @@ class Augmentor:
         """
         if not self.enabled:
             return image, label
+<<<<<<< HEAD
 
         image = tf.cast(image, tf.float32)
         # Support both 0..1 and 0..255 inputs. Augment in 0..1 space for stable params.
@@ -108,6 +109,8 @@ class Augmentor:
             lambda: tf.constant(1.0, dtype=tf.float32),
         )
         image = image / input_scale
+=======
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
         
         # Random horizontal flip
         if self.config.get('horizontal_flip', 0.5) > 0:
@@ -135,9 +138,14 @@ class Augmentor:
         if self.config.get('hue', 0) > 0:
             image = tf.image.random_hue(image, max_delta=self.config.get('hue', 0.1))
         
+<<<<<<< HEAD
         # Ensure values are in [0, 1], then restore original scale.
         image = tf.clip_by_value(image, 0.0, 1.0)
         image = image * input_scale
+=======
+        # Ensure values are in [0, 1]
+        image = tf.clip_by_value(image, 0.0, 1.0)
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
         
         return image, label
     

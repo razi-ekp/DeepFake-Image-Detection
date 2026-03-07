@@ -29,6 +29,7 @@ def main():
         default=0.5,
         help="Confidence threshold for predictions",
     )
+<<<<<<< HEAD
     parser.add_argument(
         "--cors_origins",
         type=str,
@@ -40,11 +41,19 @@ def main():
 
     cors_origins = [origin.strip() for origin in args.cors_origins.split(",") if origin.strip()]
 
+=======
+
+    args = parser.parse_args()
+
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
     app = create_app(
         weights_path=args.model_path,
         config_path=args.config,
         confidence_threshold=args.confidence_threshold,
+<<<<<<< HEAD
         cors_origins=cors_origins,
+=======
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
     )
 
     uvicorn.run(app, host=args.host, port=args.port)
@@ -52,3 +61,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+<<<<<<< HEAD
+=======
+
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac

@@ -79,10 +79,14 @@ class ThreeStreamEfficientNet(keras.Model):
         self.rgb_backbone = backbone_cls(
             include_top=False,
             weights=weights,
+<<<<<<< HEAD
             # Avoid hard-coding spatial resolution so the same code can train/infer
             # with different image sizes (e.g., 224 for B0, 380 for B4) driven by
             # the data pipeline/config.
             input_shape=(None, None, 3),
+=======
+            input_shape=(224, 224, 3)
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
         )
         self.rgb_backbone.trainable = True
         self.rgb_pool = layers.GlobalAveragePooling2D()

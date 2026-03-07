@@ -5,6 +5,7 @@ Visualization utilities for model explainability.
 import numpy as np
 import matplotlib.pyplot as plt
 import tensorflow as tf
+<<<<<<< HEAD
 import cv2
 from typing import Optional, Union
 
@@ -221,16 +222,46 @@ def plot_gradcam(
         classifier_model=model,
         class_idx=target_class,
     )
+=======
+from typing import Optional
+
+
+def plot_gradcam(model, image: np.ndarray, layer_name: str, 
+                 class_idx: Optional[int] = None) -> np.ndarray:
+    """
+    Generate Grad-CAM visualization.
+    
+    Args:
+        model: Trained model
+        image: Input image
+        layer_name: Name of layer to visualize
+        class_idx: Class index (None for predicted class)
+        
+    Returns:
+        Grad-CAM heatmap
+    """
+    # Implementation placeholder
+    # Full implementation would use tf.GradientTape
+    pass
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
 
 
 def plot_attention_maps(attention_weights: np.ndarray, image: np.ndarray) -> plt.Figure:
     """
     Plot attention maps.
+<<<<<<< HEAD
 
     Args:
         attention_weights: Attention weights
         image: Input image
 
+=======
+    
+    Args:
+        attention_weights: Attention weights
+        image: Input image
+        
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
     Returns:
         Matplotlib figure
     """
@@ -238,9 +269,26 @@ def plot_attention_maps(attention_weights: np.ndarray, image: np.ndarray) -> plt
     axes[0].imshow(image)
     axes[0].set_title('Original Image')
     axes[0].axis('off')
+<<<<<<< HEAD
 
     axes[1].imshow(attention_weights, cmap='hot')
     axes[1].set_title('Attention Map')
     axes[1].axis('off')
 
     return fig
+=======
+    
+    axes[1].imshow(attention_weights, cmap='hot')
+    axes[1].set_title('Attention Map')
+    axes[1].axis('off')
+    
+    return fig
+
+
+
+
+
+
+
+
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac

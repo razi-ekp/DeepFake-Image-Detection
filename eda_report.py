@@ -39,7 +39,11 @@ def main():
     
     # Initialize components
     analyzer = DataAnalyzer(args.data_dir, eda_config)
+<<<<<<< HEAD
     visualizer = EDAVisualizer()
+=======
+    visualizer = EDAVisualizer(interactive=True)
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
     tester = StatisticalTester(alpha=eda_config.get('eda', {}).get('statistical_tests', {}).get('alpha', 0.05))
     detector = ArtifactDetector()
     report_gen = ReportGenerator(output_dir=args.output)

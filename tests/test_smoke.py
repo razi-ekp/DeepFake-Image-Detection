@@ -66,6 +66,7 @@ def test_dataset_loader_split_shapes():
             assert labels.dtype == tf.int32
 
 
+<<<<<<< HEAD
 def test_sparse_metrics_accept_sparse_labels():
     from training.metrics import get_metrics
 
@@ -116,6 +117,8 @@ def test_callbacks_reduce_lr_accepts_scientific_notation_strings(tmp_path: Path)
     assert reduce_lr.min_lr == 1e-7
 
 
+=======
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
 def test_detector_predict_smoke():
     # Build a tiny model, save weights, then verify DeepfakeDetector can reload + predict.
     with tempfile.TemporaryDirectory() as tmp:

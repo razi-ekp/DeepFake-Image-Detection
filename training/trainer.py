@@ -48,6 +48,7 @@ class Trainer:
             loss = 'sparse_categorical_crossentropy'
         
         # Optimizer
+<<<<<<< HEAD
         lr = float(self.training_config.get('initial_learning_rate', 0.001))
         clipnorm = self.training_config.get("gradient_clip_norm")
         if clipnorm is not None:
@@ -56,6 +57,10 @@ class Trainer:
                 clipnorm = None
 
         optimizer = keras.optimizers.Adam(learning_rate=lr, clipnorm=clipnorm)
+=======
+        lr = self.training_config.get('initial_learning_rate', 0.001)
+        optimizer = keras.optimizers.Adam(learning_rate=lr)
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
         
         # Metrics
         metrics_config = self.config.get('metrics', ['accuracy'])
@@ -65,6 +70,7 @@ class Trainer:
         model.compile(optimizer=optimizer, loss=loss, metrics=metrics)
         
         return model
+<<<<<<< HEAD
 
     def _resolve_class_weight(self, train_dataset: tf.data.Dataset):
         """
@@ -101,6 +107,8 @@ class Trainer:
             0: float(total / (2.0 * real_count)),
             1: float(total / (2.0 * fake_count)),
         }
+=======
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
     
     def train(self, model: keras.Model, train_dataset: tf.data.Dataset, 
              val_dataset: Optional[tf.data.Dataset] = None) -> keras.callbacks.History:
@@ -121,10 +129,13 @@ class Trainer:
         # Mixed precision
         if self.training_config.get('mixed_precision', False):
             tf.keras.mixed_precision.set_global_policy('mixed_float16')
+<<<<<<< HEAD
 
         class_weight = self._resolve_class_weight(train_dataset)
         if class_weight is not None:
             print(f"Using class_weight={class_weight}")
+=======
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
         
         # Train
         history = model.fit(
@@ -132,7 +143,10 @@ class Trainer:
             validation_data=val_dataset,
             epochs=self.training_config.get('epochs', 100),
             callbacks=callbacks,
+<<<<<<< HEAD
             class_weight=class_weight,
+=======
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
             verbose=1
         )
         

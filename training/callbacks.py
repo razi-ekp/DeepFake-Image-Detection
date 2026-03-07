@@ -8,6 +8,7 @@ from typing import Dict, List
 import os
 
 
+<<<<<<< HEAD
 def _as_float(value, name: str) -> float:
     if value is None:
         raise ValueError(f"{name} must be a number, got None")
@@ -40,6 +41,8 @@ def _as_int(value, name: str) -> int:
     raise TypeError(f"{name} must be an int, got {type(value).__name__}")
 
 
+=======
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
 def get_callbacks(config: Dict, output_dir: str = "./logs") -> List[tf.keras.callbacks.Callback]:
     """
     Get training callbacks based on configuration.
@@ -105,9 +108,15 @@ def get_callbacks(config: Dict, output_dir: str = "./logs") -> List[tf.keras.cal
         callbacks.append(
             keras.callbacks.ReduceLROnPlateau(
                 monitor='val_loss',
+<<<<<<< HEAD
                 factor=_as_float(reduce_lr_config.get('factor', 0.5), "callbacks.reduce_lr.factor"),
                 patience=_as_int(reduce_lr_config.get('patience', 5), "callbacks.reduce_lr.patience"),
                 min_lr=_as_float(reduce_lr_config.get('min_lr', 1e-7), "callbacks.reduce_lr.min_lr"),
+=======
+                factor=reduce_lr_config.get('factor', 0.5),
+                patience=reduce_lr_config.get('patience', 5),
+                min_lr=reduce_lr_config.get('min_lr', 1e-7),
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
                 verbose=1
             )
         )

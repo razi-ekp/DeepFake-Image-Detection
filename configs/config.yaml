@@ -3,7 +3,11 @@
 # Dataset Configuration
 dataset:
   name: "faceforensics"  # faceforensics, celebdf, dfdc
+<<<<<<< HEAD
   root_dir: "C:\Users\MOHAMMED RAZI EKP\Quest\deepfake\dataset"
+=======
+  root_dir: "C:\\Users\\MOHAMMED RAZI EKP\\Quest\\deepfake\\dataset"
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
   train_split: 0.7
   val_split: 0.15
   test_split: 0.15
@@ -16,9 +20,15 @@ dataset:
 # Model Configuration
 model:
   name: "three_stream_efficientnet"
+<<<<<<< HEAD
   # Backbone must match the checkpoint you're loading.
   # EfficientNet-B4 is slower on CPU; use B0 only with B0-trained weights.
   backbone: "efficientnet-b4"
+=======
+  # NOTE: Your current environment reports no GPU. EfficientNet-B0 is much faster on CPU.
+  # You can switch back to "efficientnet-b4" when training on a GPU.
+  backbone: "efficientnet-b0"
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
   pretrained: true
   num_classes: 2
   dropout_rate: 0.5
@@ -31,7 +41,11 @@ model:
 
 # Training Configuration
 training:
+<<<<<<< HEAD
   epochs: 50
+=======
+  epochs: 1
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
   initial_learning_rate: 0.001
   learning_rate_schedule: "cosine"
   warmup_epochs: 5
@@ -77,10 +91,17 @@ loss:
 # Metrics
 metrics:
   - "accuracy"
+<<<<<<< HEAD
   - "precision"
   - "recall"
   - "f1_score"
   - "auc"
+=======
+  # - "precision"
+  # - "recall"
+  # - "f1_score"
+  # - "auc"
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
 
 # Callbacks
 callbacks:
@@ -111,10 +132,13 @@ eda:
 # Inference Configuration
 inference:
   confidence_threshold: 0.5
+<<<<<<< HEAD
   # Model input scaling for inference.
   # - "0_255": pass raw uint8-range pixels (recommended; matches Keras EfficientNet preprocessing layers).
   # - "0_1": only if you trained with inputs already normalized to 0..1 AND removed/disabled EfficientNet's internal rescaling.
   input_scale_mode: "0_255"
+=======
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
   batch_size: 1
   return_attention_maps: true
   return_gradcam: true

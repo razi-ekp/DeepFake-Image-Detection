@@ -49,6 +49,10 @@ venv.bak/
 *.ipynb_checkpoints/
 
 # Model checkpoints and logs
+<<<<<<< HEAD
+=======
+checkpoints/
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
 logs/
 *.h5
 *.hdf5
@@ -81,8 +85,11 @@ evaluation_results/
 .env.local
 .env.*.local
 
+<<<<<<< HEAD
 checkpoints/
 
+=======
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
 # OS files
 .DS_Store
 .DS_Store?

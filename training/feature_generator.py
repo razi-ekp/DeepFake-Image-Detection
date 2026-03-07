@@ -53,6 +53,7 @@ class FeatureGenerator:
         
         # Feature vector construction
         feature_vector = np.array(features, dtype=np.float32)
+<<<<<<< HEAD
 
         # Defensive: some stats (e.g., skew/kurtosis on near-constant channels) can
         # produce NaN/inf and break training. Replace non-finite values with 0.
@@ -62,6 +63,8 @@ class FeatureGenerator:
             posinf=0.0,
             neginf=0.0,
         )
+=======
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
         
         # Padding or truncation to fixed dimension
         if len(feature_vector) < self.feature_dim:
@@ -133,6 +136,7 @@ class FeatureGenerator:
             channel = ycrcb[:,:,i].flatten()
             stats.append(np.mean(channel))
             stats.append(np.std(channel))
+<<<<<<< HEAD
             if len(channel) > 0:
                 s = skew(channel)
                 k = kurtosis(channel)
@@ -141,5 +145,9 @@ class FeatureGenerator:
             else:
                 stats.append(0.0)
                 stats.append(0.0)
+=======
+            stats.append(skew(channel) if len(channel) > 0 else 0)
+            stats.append(kurtosis(channel) if len(channel) > 0 else 0)
+>>>>>>> 544c6ef901ab858eb02fda5b7e669e08a2efe6ac
             
         return stats
